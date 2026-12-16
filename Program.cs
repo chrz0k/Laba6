@@ -1,4 +1,6 @@
-﻿namespace Laba6;
+﻿using System.Xml.Linq;
+
+namespace Laba6;
 
 /// <summary>
 /// Главный класс консольного приложения для демонстрации выполнения лабораторной работы №6.
@@ -199,7 +201,7 @@ internal class Program
                             {
                             new Cat("Барсик"),
                             new Cat("Мурзик"),
-                            new RobotCat("T-1000")
+                            new AngryCat("Люцифер")
                             };
 
                             Console.WriteLine("Вызываем мяуканье у всех объектов списка:");

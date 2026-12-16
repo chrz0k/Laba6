@@ -1,4 +1,6 @@
-﻿namespace Laba6;
+﻿using System.Xml.Linq;
+
+namespace Laba6;
 
 /// <summary>
 /// Определяет объект, способный издавать звук мяуканья.
@@ -88,44 +90,44 @@ public class Cat : IMeowable
 }
 
 /// <summary>
-/// Произвольный класс робота-кота, реализующий интерфейс мяуканья.
+/// Произвольный класс злого кота, реализующий интерфейс мяуканья.
 /// </summary>
-public class RobotCat : IMeowable
+public class AngryCat : IMeowable
 {
-    private string _model;
+    private string _name;
 
     /// <summary>
     /// Получает или задает модель робота.
     /// </summary>
-    public string Model
+    public string Name
     {
-        get { return _model; }
+        get { return _name; }
         set
         {
             if (string.IsNullOrWhiteSpace(value))
             {
-                throw new ArgumentException("Модель робота не может быть пустой.", nameof(value));
+                throw new ArgumentException("Имя злого кота не может быть пустым.", nameof(value));
             }
-            _model = value.Trim();
+            _name = value.Trim();
         }
     }
 
     /// <summary>
-    /// Инициализирует новый экземпляр класса RobotCat.
+    /// Инициализирует новый экземпляр класса AngryCat.
     /// </summary>
     /// <param name="model">Название модели робота.</param>
-    public RobotCat(string model)
+    public AngryCat(string model)
     {
-        _model = string.Empty;
-        Model = model;
+        _name = string.Empty;
+        Name = model;
     }
 
     /// <summary>
     /// Издает электронное мяуканье.
-    /// </summary>
+    /// </summary>    }
     public void Meow()
     {
-        Console.WriteLine($"Робот {_model}: бип-мяу!");
+        Console.WriteLine($"Злой кот {_name}: МЯЯЯУ-ШШШ!");
     }
 }
 
